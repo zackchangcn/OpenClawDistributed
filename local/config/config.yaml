@@ -1,0 +1,10 @@
+cloud_ws_url: "ws://localhost:8000/ws/agent"
+api_key: "change_me"
+agent_name: "LocalAgent"
+capabilities:
+  - shell.exec
+  - file.read
+  - file.write
+
+allowed_dirs:
+  - ./workspace

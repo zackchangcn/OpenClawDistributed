@@ -1,0 +1,20 @@
+# OpenClaw Local Agent Configuration
+# Copy this file to config.yaml and fill in your values
+
+cloud_ws_url: "ws://your-vps.com/ws/agent"   # or wss:// for TLS
+api_key: "change_me_random_32chars"
+agent_name: "MyPC"
+
+capabilities:
+  - shell.exec
+  - file.read
+  - file.write
+  - git.exec
+
+# Directories this agent is allowed to access (file handlers enforce this)
+allowed_dirs:
+  - ~/projects
+  - ~/documents
+
+# Web GUI port (Phase 5)
+gui_port: 8080

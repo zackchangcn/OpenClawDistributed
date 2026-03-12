@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  agent:
+    build:
+      context: ..
+      dockerfile: local/Dockerfile
+    container_name: openclaw-agent
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config:/app/config
+      - ${WORKSPACE:-~/openclaw-workspace}:/workspace
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    network_mode: host

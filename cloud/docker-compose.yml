@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: openclaw-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - openclaw-net
+
+  bot:
+    build:
+      context: ..
+      dockerfile: cloud/bot/Dockerfile
+    container_name: openclaw-bot
+    ports:
+      - "8000:8000"
+    environment:
+      - AGENT_API_KEY=${AGENT_API_KEY:-change_me}
+      - REDIS_URL=redis://redis:6379
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-claude-sonnet-4-6}
+      - MATRIX_HOMESERVER=${MATRIX_HOMESERVER:-}
+      - MATRIX_BOT_USER=${MATRIX_BOT_USER:-}
+      - MATRIX_BOT_PASSWORD=${MATRIX_BOT_PASSWORD:-}
+      - MATRIX_ROOM_ID=${MATRIX_ROOM_ID:-}
+      - HOST=0.0.0.0
+      - PORT=8000
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - openclaw-net
+
+  nginx:
+    image: nginx:alpine
+    container_name: openclaw-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      - bot
+    restart: unless-stopped
+    networks:
+      - openclaw-net
+
+networks:
+  openclaw-net:
+    driver: bridge
+
+volumes:
+  redis_data:

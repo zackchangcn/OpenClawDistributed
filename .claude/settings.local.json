@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /c/MyProjects -type d -maxdepth 1 | grep -v \"^\\\\.$\" | sort)",
+      "Bash(grep -r \"openclaw\\\\|OpenClaw\" /c/MyProjects --include=\"*.py\" --include=\"*.md\" --include=\"*.txt\" --include=\"*.json\" 2>/dev/null | head -20)",
+      "Bash(grep -r \"element\\\\|matrix\\\\|Element\\\\|Matrix\" /c/MyProjects --include=\"*.py\" --include=\"*.md\" --include=\"*.txt\" 2>/dev/null | grep -v \".venv\" | head -30)",
+      "Bash(grep -r \"websocket\\\\|websockets\\\\|distributed\\\\|matrix\\\\|element\" /c/MyProjects --include=\"*.py\" 2>/dev/null | grep -v \".venv\" | head -20)",
+      "Bash(du -sh /c/MyProjects/* 2>/dev/null | sort -h)",
+      "Bash(find /c/MyProjects/OpenClawDistributed -type f -name \"*.py\" -o -name \"*.json\" -o -name \"*.md\" -o -name \"*.vue\" -o -name \"*.js\" -o -name \"*.ts\" 2>/dev/null | sort)",
+      "Bash(pip install:*)",
+      "Bash(python -c \"\nimport sys, os\nsys.path.insert\\(0, '.'\\)\nos.environ['AGENT_API_KEY'] = 'test_key_phase1'\n\nfrom shared.protocol.message_types import MsgType\nfrom shared.protocol.schemas import BaseMessage, make_message, RegisterPayload, HeartbeatPayload\nfrom cloud.bot.src.ws_hub import WsHub\nfrom local.src.auth import load_config\n\ncfg = load_config\\('local/config/config.yaml'\\)\nprint\\('Config:', cfg.agent_name, cfg.cloud_ws_url\\)\n\nhub = WsHub\\(\\)\nprint\\('WsHub agents:', hub.list_agents\\(\\)\\)\n\nprint\\('Phase 1 module imports: PASSED'\\)\n\" 2>&1)",
+      "Bash(python -c \"import websockets; print\\(websockets.__version__\\)\")"
+    ]
+  }
+}
